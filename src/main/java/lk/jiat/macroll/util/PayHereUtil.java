@@ -8,8 +8,8 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Locale;
 
 public class PayHereUtil {
-    private static final String MERCHANT_ID = "1221018"; // replace with your merchant id
-    private static final String MERCHANT_SECRET = "MjAyMjI4ODg1OTMyMjA4MzkyMzMzMjg3OTQ4NDczOTA5ODgwODk5"; // replace with your merchant secret
+    private static final String MERCHANT_ID = ""; // replace with your merchant id
+    private static final String MERCHANT_SECRET = ""; // replace with your merchant secret
     public static final String APP_CURRENCY = "LKR";
     public static final String APP_COUNTRY = "Sri Lanka";
     public static final int PAYMENT_SUCCESS = 2;
