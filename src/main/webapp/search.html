@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacRoll</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/footer.js"></script>
+
+    <style>
+
+        :root {
+            --primary-black: #000000;
+            --primary-white: #ffffff;
+            --gray-light: #f5f5f5;
+            --gray-border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .btn, .nav-link, .filter-header {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn, .form-control, .form-select, .card, .dropdown-menu, .modal-content, img {
+            border-radius: 0 !important;
+        }
+
+        .navbar {
+            border-bottom: 1px solid var(--gray-border);
+            padding: 20px 0;
+            background: #fff;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin: 0 10px;
+            color: #000 !important;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .header-icons i {
+            font-size: 1.2rem;
+            margin-left: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .header-icons i:hover {
+            color: #555;
+        }
+
+        /* --- SIDEBAR FILTERS --- */
+        .sidebar-wrapper {
+            padding-right: 30px;
+            border-right: 1px solid var(--gray-border);
+        }
+
+        .filter-section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .filter-header {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .filter-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .filter-list li {
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .filter-list li:hover, .filter-list li.active {
+            color: #000;
+            font-weight: 700;
+            padding-left: 5px;
+        }
+
+        /* Color Circles */
+        .color-option {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            margin-right: 10px;
+            cursor: pointer;
+            position: relative;
+
+        }
+
+        .color-option.active {
+            border: 3px solid #000;
+
+        }
+
+        /* Price Slider Customization */
+        .ui-slider-horizontal {
+            height: 4px;
+            background: #eee;
+            border: none;
+        }
+
+        .ui-slider .ui-slider-range {
+            background: #000;
+        }
+
+        .ui-slider .ui-slider-handle {
+            background: #000;
+            border: none;
+            width: 15px;
+            height: 15px;
+            top: -6px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .price-label {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            margin-top: 15px;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-dark-custom {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            padding: 12px 30px;
+            font-weight: 700;
+            border: 1px solid var(--primary-black);
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-dark-custom:hover {
+            background-color: var(--primary-white);
+            color: var(--primary-black);
+        }
+
+        .btn-outline-custom {
+            background-color: transparent;
+            color: var(--primary-black);
+            padding: 12px 30px;
+            font-weight: 700;
+            border: 1px solid var(--primary-black);
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+        }
+
+        /* --- PRODUCT CARD --- */
+        .product-card {
+            border: none;
+            margin-bottom: 40px;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .image-box {
+            position: relative;
+            background-color: var(--gray-light);
+            aspect-ratio: 7/8;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .image-box img {
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .image-box img {
+            transform: scale(1.08);
+        }
+
+        /* Hover Overlay for Add to Cart */
+        .hover-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            border-top: 1px solid #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-card:hover .hover-actions {
+            transform: translateY(0);
+        }
+
+        .add-btn {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .wishlist-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .wishlist-icon:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .product-info h5 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .product-info .price {
+            color: #555;
+            font-weight: 700;
+            font-family: 'Roboto';
+        }
+
+        .product-info .category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            color: #fff;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+
+        footer h5 {
+            margin-bottom: 20px;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer ul li {
+            margin-bottom: 10px;
+            color: #aaa;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        footer ul li:hover {
+            color: #fff;
+        }
+
+        .social-icons i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Mobile Fixes */
+        @media (max-width: 991px) {
+            .sidebar-wrapper {
+                border-right: none;
+                margin-bottom: 40px;
+                display: none;
+            }
+
+            .sidebar-wrapper.show {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header axil-header header-style-1" id="page-header">
+    <header-content></header-content>
+</header>
+
+<div class="container-fluid px-lg-5 my-5">
+    <div class="row">
+
+        <div class="col-lg-3 sidebar-wrapper" id="sidebar">
+            <div class="d-flex justify-content-between align-items-center d-lg-none mb-4">
+                <h4 class="m-0">FILTERS</h4>
+                <button class="btn btn-sm btn-outline-dark" onclick="toggleSidebar()"><i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="filter-section">
+                <span class="filter-header">BRANDS</span>
+                <ul class="filter-list" id="brand-options">
+                    <li id="brand-li"><a id="brand-a">Apple</a></li>
+
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <span class="filter-header">Category</span>
+                <ul class="filter-list" id="category-options">
+                    <li id="category-li"><a id="category-a">Apple</a></li>
+
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <span class="filter-header">COLOR</span>
+                <ul class="filter-list" id="color-options">
+                    <li id="color-li" class="color-option">
+                        <a id="color-a"></a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <span class="filter-header">Size</span>
+                <ul class="filter-list" id="size-options">
+                    <li id="size-li"><a id="size-a">Apple</a></li>
+
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <span class="filter-header">PRICE RANGE</span>
+                <div id="price-slider"></div>
+                <span class="price-label" id="price-display">Rs. 0 - Rs. 50,000</span>
+            </div>
+
+            <button onclick="searchProduct(0);" class="btn-dark-custom mb-3">APPLY FILTERS</button>
+            <button onclick="resetFilters();" class="btn-outline-custom">RESET ALL</button>
+        </div>
+
+        <div class="col-lg-9 ps-lg-5">
+
+            <div class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom">
+                <div>
+                    <button class="btn btn-outline-dark d-lg-none me-3" onclick="toggleSidebar()"><i
+                            class="fas fa-filter"></i> FILTER
+                    </button>
+                    <span class="text-uppercase fw-bold small">Showing <span
+                            id="all-item-count">0</span> Products</span>
+                </div>
+
+                <div class="d-flex align-items-center">
+                    <span class="me-3 text-uppercase fw-bold small d-none d-md-block">Sort By:</span>
+                    <select onchange="searchProduct(0);" id="st-sort" class="form-select w-auto fw-bold"
+                            style="font-size: 0.9rem; border: 1px solid #ddd;">
+                        <option>Newest Arrivals</option>
+                        <option>Oldest Arrivals</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row" id="st-product-container">
+            </div>
+
+            <!--            <div class="text-center pt&#45;&#45;20" id="st-pagination-container">-->
+            <!--                <a href="#" class="axil-btn btn-bg-primary ml&#45;&#45;10" id="st-pagination-button">Prev</a>-->
+            <!--            </div>-->
+
+            <div class="text-center mt-5" id="st-pagination-container">
+                <button class="btn-dark-custom w-auto px-5" id="st-pagination-button">LOAD MORE PRODUCTS</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer class="axil-footer-area footer-style-2" id="page-footer">
+    <footer-content></footer-content>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/wish-list.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/script.js"></script>
+
+
+<script>
+
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('show');
+    }
+
+
+    // --- 4. INIT ---
+    $(document).ready(function () {
+        // Price Slider
+        $("#price-slider").slider({
+            range: true, min: 0, max: 100000, values: [0, 50000],
+            slide: function (event, ui) {
+                $("#price-display").text("Rs. " + ui.values[0].toLocaleString() + " - Rs. " + ui.values[1].toLocaleString());
+            }
+        });
+
+    });
+</script>
+</body>
+</html>

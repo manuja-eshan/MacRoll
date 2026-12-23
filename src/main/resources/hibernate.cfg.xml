@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+      <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+      <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+      <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/macroll?useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+      <property name="hibernate.connection.username">root</property>
+      <property name="hibernate.connection.password">password</property>
+      <property name="hibernate.hbm2ddl.auto">update</property>
+      <property name="hibernate.show_sql">true</property>
+
+      <mapping class="lk.jiat.macroll.entity.City"/>
+      <mapping class="lk.jiat.macroll.entity.Address"/>
+      <mapping class="lk.jiat.macroll.entity.Status"/>
+      <mapping class="lk.jiat.macroll.entity.BusinessType"/>
+      <mapping class="lk.jiat.macroll.entity.Seller"/>
+      <mapping class="lk.jiat.macroll.entity.User"/>
+      <mapping class="lk.jiat.macroll.entity.Brand"/>
+      <mapping class="lk.jiat.macroll.entity.Model"/>
+      <mapping class="lk.jiat.macroll.entity.Color"/>
+      <mapping class="lk.jiat.macroll.entity.Size"/>
+      <mapping class="lk.jiat.macroll.entity.Category"/>
+      <mapping class="lk.jiat.macroll.entity.Product"/>
+      <mapping class="lk.jiat.macroll.entity.DeliveryType"/>
+      <mapping class="lk.jiat.macroll.entity.Order"/>
+      <mapping class="lk.jiat.macroll.entity.OrderItem"/>
+      <mapping class="lk.jiat.macroll.entity.Discount"/>
+      <mapping class="lk.jiat.macroll.entity.Stock"/>
+      <mapping class="lk.jiat.macroll.entity.Cart"/>
+      <mapping class="lk.jiat.macroll.entity.Admin"/>
+      <mapping class="lk.jiat.macroll.entity.WishList"/>
+  </session-factory>
+</hibernate-configuration>

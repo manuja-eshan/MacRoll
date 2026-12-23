@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Seller - Smart Trade</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .btn, label {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Split Layout --- */
+        .split-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Side (Image) */
+        .left-panel {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=2070&auto=format&fit=crop'); /* Business/Meeting Image */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .left-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Right Side (Form) */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px 80px;
+            background-color: #fff;
+            overflow-y: auto;
+        }
+
+        /* --- Form Styles --- */
+        .form-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 0; /* Sharp Edges */
+            padding: 12px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: none;
+            border-color: #000;
+        }
+
+        .btn-black {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 0;
+            padding: 15px;
+            font-weight: 700;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-black:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .section-title {
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .split-container { flex-direction: column; }
+            .left-panel { min-height: 300px; padding: 40px 0; }
+            .right-panel { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="split-container">
+
+    <div class="left-panel">
+        <div class="left-overlay"></div>
+        <div class="left-content">
+            <h1 class="display-3 fw-bold mb-3">PARTNER WITH US</h1>
+            <p class="lead mb-4">Grow your business with Smart Trade. <br>Reach millions of customers today.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <div class="text-center px-3">
+                    <i class="fas fa-users fs-2 mb-2"></i>
+                    <p class="small text-uppercase fw-bold">Huge Audience</p>
+                </div>
+                <div class="text-center px-3">
+                    <i class="fas fa-wallet fs-2 mb-2"></i>
+                    <p class="small text-uppercase fw-bold">Secure Payments</p>
+                </div>
+                <div class="text-center px-3">
+                    <i class="fas fa-chart-line fs-2 mb-2"></i>
+                    <p class="small text-uppercase fw-bold">Fast Growth</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-panel">
+        <div class="mb-5">
+            <h2 class="fw-bold mb-2">CREATE SELLER ACCOUNT</h2>
+            <p class="text-muted">Already a seller? <a href="seller-login.html" class="text-dark fw-bold text-decoration-underline">Log in here</a></p>
+        </div>
+
+        <form action="#" method="POST">
+
+            <h5 class="section-title">BUSINESS INFORMATION</h5>
+            <div class="row">
+                <div class="col-12">
+                    <label class="form-label">Shop Name / Business Name</label>
+                    <input type="text" class="form-control" placeholder="Ex: Tech World Pvt Ltd" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Business Reg. No (BR) / NIC</label>
+                    <input type="text" class="form-control" placeholder="Required for verification" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Business Type</label>
+                    <select class="form-select">
+                        <option value="individual">Individual</option>
+                        <option value="company">Registered Company</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-check mb-4">
+                <input class="form-check-input rounded-0" type="checkbox" id="termsCheck" required>
+                <label class="form-check-label small text-muted" for="termsCheck" style="text-transform: none; font-family: 'Roboto';">
+                    I agree to the <a href="#" class="text-dark fw-bold">Seller Terms & Conditions</a> and <a href="#" class="text-dark fw-bold">Privacy Policy</a>.
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-black">REGISTER SHOP &rarr;</button>
+
+            <div class="text-center mt-4">
+                <small class="text-muted"><a href="index.html" class="text-dark text-decoration-none">&larr; Back to Main Site</a></small>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

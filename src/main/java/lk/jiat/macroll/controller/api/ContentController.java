@@ -1,0 +1,80 @@
+package lk.jiat.macroll.controller.api;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import lk.jiat.macroll.service.CityService;
+import lk.jiat.macroll.service.ContentService;
+import lk.jiat.macroll.service.SellerService;
+
+@Path("/data")
+public class ContentController {
+    @Path("/business-types")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadBusinessType() {
+        String responseJson = new SellerService().loadAllBusinessType();
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/check-seller")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response checkSeller(@Context HttpServletRequest request) {
+        String responseJson = new ContentService().checkSeller(request);
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/product-data")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadProductData() {
+        String responseJson = new ContentService().loadProductData();
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/new-arrivals")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadNewArrivals() {
+        String responseJson = new ContentService().loadNewArrivalProducts();
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/cities")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadCities() {
+        String loadAllCities = new CityService().loadAllCities();
+        return Response.ok().entity(loadAllCities).build();
+    }
+
+    @Path("/brands")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadBrands() {
+        String responseJson = new ContentService().loadBrandDetails();
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/{brandId}/models")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadModels(@PathParam("brandId") int id) {
+        String responseJson = new ContentService().loadModelDetails(id);
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/specifications")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadSpecifications() {
+        String responseJson = new ContentService().loadProductSpecifications();
+        return Response.ok().entity(responseJson).build();
+    }
+}

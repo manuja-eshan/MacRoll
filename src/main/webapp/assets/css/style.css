@@ -1,0 +1,68 @@
+/* --- Header / Navbar Styles --- */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 0;
+}
+
+.navbar-brand img {
+    height: 50px; /* Logo height */
+    object-fit: contain;
+}
+
+.nav-link {
+    color: #000 !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #555 !important;
+    text-decoration: underline;
+}
+
+/* Icons styling */
+.bi {
+    transition: color 0.3s;
+}
+.bi:hover {
+    color: #555;
+}
+
+/* Dropdown Menu Styles */
+.dropdown-menu {
+    border-radius: 0; /* Square edges */
+    border: 1px solid #e0e0e0;
+    margin-top: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.dropdown-item {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+}
+
+.dropdown-header {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Oswald', sans-serif; /* Make sure you have Oswald font linked */
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Sign out hover red */
+.text-danger-hover:hover {
+    background-color: #ffe6e6 !important;
+    color: #dc3545 !important;
+}

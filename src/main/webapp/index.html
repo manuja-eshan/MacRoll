@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacRoll</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/footer.js"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            color: #000;
+        }
+
+        /* --- NAVIGATION STYLES (EXISTING) --- */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            object-fit: contain;
+        }
+
+        /* --- HERO SECTION STYLES (EXISTING) --- */
+        .top-bar {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            font-size: 11px;
+            padding: 8px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero-section {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 50, 20, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 8rem;
+            line-height: 1;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-tag {
+            background-color: #fff;
+            color: #000;
+            padding: 5px 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .btn-shop {
+            background-color: #fff;
+            color: #000;
+            padding: 15px 40px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+            margin: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-shop:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* --- CATEGORY SECTION STYLES (EXISTING) --- */
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .cat-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: #fff;
+            padding: 10px 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* --- NEW STYLES: BRANDS SECTION --- */
+        .brands-section {
+            padding: 60px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            background-color: #fff;
+        }
+
+        .brand-logo {
+            max-height: 40px;
+            opacity: 0.5;
+            transition: 0.3s;
+            filter: grayscale(100%);
+            width: auto;
+        }
+
+        .brand-logo:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
+        /* --- NEW STYLES: PRODUCT CARDS --- */
+        .product-card {
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .product-image-container {
+            background-color: #f5f5f5;
+            position: relative;
+            overflow: hidden;
+            /* Creates a consistent aspect ratio */
+            padding-bottom: 120%;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #000;
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            transition: 0.3s;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .wishlist-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .add-to-cart-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 12px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            border-top: 1px solid #000;
+            z-index: 3;
+        }
+
+        .product-card:hover .add-to-cart-overlay {
+            transform: translateY(0);
+        }
+
+        .btn-quick-add {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .product-details {
+            padding-top: 15px;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #df0404;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.85rem;
+            margin-left: 5px;
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Fixes */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 60vh;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+                letter-spacing: 4px;
+            }
+
+            .btn-shop {
+                width: 100%;
+                margin: 5px 0;
+                display: block;
+            }
+
+            .brands-section .col-4 {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    FREE STANDARD SHIPPING WITH ADICLUB &nbsp;&nbsp; <i class="bi bi-chevron-down"></i>
+</div>
+
+<header class="header axil-header header-style-1" id="page-header">
+    <header-content></header-content>
+</header>
+
+<header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container-fluid hero-content">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10">
+                <div class="hero-tag text-uppercase">AdiClub First Access</div>
+                <h2 class="hero-subtitle">Black Friday</h2>
+                <h1 class="hero-title">Up to 60% Off</h1>
+
+                <div class="mt-4 d-flex flex-column flex-md-row justify-content-center">
+                    <a href="search.html?category=1&name=Man" class="btn btn-shop">Shop Men</a>
+                    <a href="search.html?category=2&name=Women" class="btn btn-shop">Shop Women</a>
+                    <a href="search.html?category=3&name=Kids" class="btn btn-shop">Shop Kids</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="container my-5 pt-4">
+    <h2 class="mb-4 fw-bold text-uppercase text-center text-md-start" style="font-family: 'Oswald', sans-serif;">Who are
+        you shopping for?</h2>
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="category-card">
+                <a href="search.html?category=1&name=Men">
+                <img src="https://www.apetogentleman.com/wp-content/uploads/2023/09/AmericanClothingBrands.jpg"
+                     alt="Men">
+                </a>
+                <div class="cat-overlay">MEN</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="category-card">
+                <a href="search.html?category=2&name=Women">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&auto=format&fit=crop&q=60"
+                         alt="Women">
+                </a>
+                <div class="cat-overlay">WOMEN</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="category-card">
+                <a href="search.html?category=3&name=Kids">
+                <img src="https://zamurdstore.pk/wp-content/uploads/2023/11/F0035601002_JACKET-scaled.webp" alt="Kids">
+                </a>
+                <div class="cat-overlay">KIDS</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="brands-section">
+    <div class="container">
+        <div class="row text-center align-items-center justify-content-center g-4" id="product-brand-container">
+            <div class="col-4 col-md-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Brand 2"
+                     class="brand-logo">
+            </div>
+            <div class="col-4 col-md-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Brand 1"
+                     class="brand-logo">
+            </div>
+            <div class="col-4 col-md-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Levis-logo-quer.svg" alt="Brand 4"
+                     class="brand-logo">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 class="mb-0 fw-bold text-uppercase" style="font-family: 'Oswald', sans-serif;">New Arrivals</h2>
+        <a href="search.html" class="text-decoration-underline fw-bold text-dark">VIEW ALL &rarr;</a>
+    </div>
+
+    <div class="row g-4" id="new-arrival-product-container">
+
+
+
+    </div>
+</section>
+
+<footer class="axil-footer-area footer-style-2" id="page-footer">
+    <footer-content></footer-content>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+<script src="assets/js/index.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/wish-list.js"></script>
+<script src="assets/js/script.js"></script>
+
+
+
+</body>
+</html>

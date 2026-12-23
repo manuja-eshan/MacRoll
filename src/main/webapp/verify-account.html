@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacRoll</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Split Screen Layout */
+        .split-screen {
+            height: 100vh;
+            display: flex;
+        }
+
+        .left-pane {
+            background-image: url('https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=2070&auto=format&fit=crop'); /* Sneaker/Lifestyle Image */
+            background-size: cover;
+            background-position: center;
+            width: 50%;
+            position: relative;
+        }
+
+        /* Dark overlay for text readability on image */
+        .left-pane::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .left-content {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            color: white;
+            z-index: 2;
+        }
+
+        .right-pane {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px 100px;
+            background-color: #fff;
+            position: relative;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .left-pane { display: none; }
+            .right-pane { width: 100%; padding: 30px; }
+        }
+
+        /* Custom Input Styles (Matching Checkout) */
+        .form-control {
+            border-radius: 0; /* Sharp edges */
+            border: 1px solid #ced4da;
+            padding: 15px;
+            height: auto;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #000;
+        }
+
+        /* Custom Button Styles (Matching Checkout) */
+        .btn-black {
+            background-color: #000;
+            color: #fff;
+            border-radius: 0; /* Sharp edges */
+            padding: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            width: 100%;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-black:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .logo-area {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+        }
+
+        .logo-img {
+            max-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="split-screen">
+
+    <div class="left-pane">
+        <div class="left-content">
+            <h1 class="display-4">WE OFFER THE<br>BEST PRODUCTS.</h1>
+            <p class="lead">Join the community strictly dedicated to quality.</p>
+        </div>
+    </div>
+
+    <div class="right-pane">
+
+        <div class="logo-area">
+            <img src="assets/images/logo.png" alt="Smart Trade" class="logo-img rounded" onerror="this.style.display='none'">
+            <span class="h4 ms-2 fw-bold align-middle">MacRoll</span>
+        </div>
+
+        <div class="w-100" style="max-width: 450px; margin: 0 auto;">
+            <a href="sign-up.html" class="back-link">
+                <i class="fas fa-arrow-left me-2"></i> Back to Sign Up
+            </a>
+
+            <h2 class="mb-3">VERIFY YOUR ACCOUNT</h2>
+            <p class="text-muted mb-4">
+                Please verify your email to secure your account and unlock all features. Enter the code sent to your email below.
+            </p>
+
+            <p class="text-danger fw-bold" id="message"></p>
+
+                <div class="mb-4">
+                    <label for="verificationCode" class="form-label fw-bold text-uppercase small">Verification Code</label>
+                    <input type="text" class="form-control" id="verificationCode" placeholder="Enter 6-digit code" required>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-black" onclick="verifyAccount();">VERIFY & CONTINUE &rarr;</button>
+                </div>
+
+            <div class="mt-4 text-center">
+                <p class="small text-muted">Did not receive the code? <a href="#" class="text-dark fw-bold text-decoration-underline">Resend</a></p>
+                <p class="small text-muted mt-2">Already a member? <a href="sign-in.html" class="text-dark fw-bold text-decoration-underline">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+<script src="assets/js/verify-account.js"></script>
+
+</body>
+</html>

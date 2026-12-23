@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Report - Smart Trade Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #f8f9fa; }
+        h1, h2, h3, h4, h5, .nav-link, .card-title, .table thead, .btn, .badge { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- Sidebar & Layout --- */
+        .sidebar { min-height: 100vh; background-color: #000; color: #fff; padding-top: 20px; }
+        .sidebar .nav-link { color: #aaa; padding: 15px 25px; border-left: 4px solid transparent; transition: 0.3s; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #fff; background-color: #222; border-left-color: #fff; }
+        .brand-title { color: #fff; font-size: 1.5rem; font-weight: 700; text-align: center; margin-bottom: 30px; letter-spacing: 2px; }
+
+        /* --- Stats Cards --- */
+        .stat-card { background: #fff; border: 1px solid #e0e0e0; padding: 20px; transition: 0.3s; border-radius: 0; height: 100%; }
+        .stat-card:hover { border-color: #000; box-shadow: 5px 5px 0px rgba(0,0,0,0.1); }
+        .stat-value { font-size: 2rem; font-weight: 700; font-family: 'Oswald', sans-serif; margin-bottom: 0; }
+        .stat-icon { font-size: 2rem; color: #eee; position: absolute; top: 20px; right: 20px; }
+
+        /* --- Table --- */
+        .custom-table thead th { background-color: #000; color: #fff; border: none; padding: 12px; font-weight: 500; white-space: nowrap; }
+        .custom-table tbody td { vertical-align: middle; border-bottom: 1px solid #eee; padding: 12px; }
+        .product-thumb { width: 50px; height: 50px; object-fit: cover; border: 1px solid #eee; margin-right: 15px; }
+
+        /* --- Buttons & Inputs --- */
+        .form-control, .form-select, .btn, .badge { border-radius: 0; }
+        .form-control:focus, .form-select:focus { box-shadow: none; border-color: #000; }
+        .btn-black { background: #000; color: #fff; border: 1px solid #000; padding: 6px 15px; font-weight: bold; transition: 0.3s; }
+        .btn-black:hover { background: #fff; color: #000; }
+        .btn-outline-black { background: transparent; color: #000; border: 1px solid #000; padding: 6px 15px; font-weight: bold; transition: 0.3s; }
+        .btn-outline-black:hover { background: #000; color: #fff; }
+
+        /* Print Styles */
+        @media print {
+            .sidebar, .no-print { display: none !important; }
+            .col-lg-10 { width: 100% !important; padding: 0 !important; }
+            .stat-card { border: 1px solid #000; }
+            .badge { border: 1px solid #000; color: #000 !important; background: transparent !important; }
+        }
+
+        /* Mobile Fixes */
+        @media (max-width: 991px) {
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <div class="col-lg-2 sidebar d-none d-lg-block">
+            <div class="brand-title">SMART TRADE</div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="admin-dashboard.html"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-box me-2"></i> Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-shopping-bag me-2"></i> Orders</a></li>
+                <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-users me-2"></i> Users</a></li>
+                <li class="nav-item"><a class="nav-link text-danger mt-5" href="#"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="col-lg-10 col-12 p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-dark d-lg-none me-3 rounded-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="fw-bold m-0">Inventory Report</h2>
+                </div>
+                <div class="no-print">
+                    <button class="btn btn-black me-2"><i class="fas fa-plus me-2"></i> ADD NEW</button>
+                    <button class="btn btn-outline-black" onclick="window.print()"><i class="fas fa-print me-2"></i> PRINT</button>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card position-relative">
+                        <h6 class="text-muted fw-bold">TOTAL PRODUCTS</h6>
+                        <p class="stat-value text-dark" id="totalCount">0</p>
+                        <i class="fas fa-box stat-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card position-relative">
+                        <h6 class="text-muted fw-bold">TOTAL VALUE</h6>
+                        <p class="stat-value text-dark" id="totalValue">Rs. 0</p>
+                        <i class="fas fa-coins stat-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card position-relative">
+                        <h6 class="text-muted fw-bold">LOW STOCK</h6>
+                        <p class="stat-value text-warning" id="lowStockCount">0</p>
+                        <i class="fas fa-exclamation-triangle stat-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card position-relative">
+                        <h6 class="text-muted fw-bold">OUT OF STOCK</h6>
+                        <p class="stat-value text-danger" id="outStockCount">0</p>
+                        <i class="fas fa-times-circle stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border p-3 mb-3 d-flex flex-wrap gap-2 align-items-center justify-content-between no-print">
+                <div class="d-flex gap-2 w-100 w-md-75">
+                    <input type="text" class="form-control" placeholder="Search product name..." id="searchInput" onkeyup="filterProducts()">
+                    <select class="form-select w-auto" id="catFilter" onchange="filterProducts()">
+                        <option value="all">All Categories</option>
+                        <option value="Men">Men</option>
+                        <option value="Women">Women</option>
+                        <option value="Kids">Kids</option>
+                        <option value="Electronics">Electronics</option>
+                    </select>
+                    <select class="form-select w-auto" id="stockFilter" onchange="filterProducts()">
+                        <option value="all">All Stock Status</option>
+                        <option value="in">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+                </div>
+                <span class="text-muted small fw-bold">Showing <span id="displayCount">0</span> items</span>
+            </div>
+
+            <div class="bg-white border p-0">
+                <div class="table-responsive">
+                    <table class="table custom-table mb-0 table-hover">
+                        <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price (Rs.)</th>
+                            <th class="text-center">Stock</th>
+                            <th>Status</th>
+                            <th class="text-end no-print">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-start bg-black text-white" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title font-monospace fw-bold fs-3">SMART TRADE</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link text-white p-3 border-bottom border-secondary" href="admin-dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white p-3 border-bottom border-secondary" href="#">Products Report</a></li>
+            <li class="nav-item"><a class="nav-link text-danger p-3" href="#">Logout</a></li>
+        </ul>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // 1. MOCK DATA
+    const productsData = [
+        { id: 101, name: "Adidas Campus 00s", category: "Men", price: 35000, stock: 45, img: "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/d70423014c0a42429661138243440742_9366/Campus_00s_Shoes_Black_IF8764_01_standard.jpg" },
+        { id: 102, name: "Nike Air Force 1", category: "Men", price: 42000, stock: 12, img: "https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/e6da41fa-756f-4322-990a-9690d56543b5/air-force-1-07-mens-shoes-jBrhbr.png" },
+        { id: 103, name: "Puma Suede Classic", category: "Women", price: 28000, stock: 4, img: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/352634/03/sv01/fnd/IND/fmt/png/Suede-Classic-XXI-Sneakers" },
+        { id: 104, name: "iPhone 15 Pro Case", category: "Electronics", price: 5000, stock: 0, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MT213?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=1693248280978" },
+        { id: 105, name: "Vans Old Skool", category: "Kids", price: 22000, stock: 25, img: "https://images.vans.com/is/image/Vans/VN000D3HY28-HERO?$583x583$" },
+        { id: 106, name: "Samsung Galaxy S23", category: "Electronics", price: 250000, stock: 2, img: "https://images.samsung.com/is/image/samsung/p6pim/lk/2302/gallery/lk-galaxy-s23-s911-sm-s911bzkqslk-534855269?$650_519_PNG$" },
+    ];
+
+    // 2. CALCULATE STATS
+    function updateStats() {
+        const total = productsData.length;
+        const lowStock = productsData.filter(p => p.stock > 0 && p.stock < 10).length;
+        const outStock = productsData.filter(p => p.stock === 0).length;
+
+        // Calculate Total Value
+        const totalVal = productsData.reduce((acc, curr) => acc + (curr.price * curr.stock), 0);
+
+        document.getElementById('totalCount').innerText = total;
+        document.getElementById('lowStockCount').innerText = lowStock;
+        document.getElementById('outStockCount').innerText = outStock;
+        document.getElementById('totalValue').innerText = "Rs. " + totalVal.toLocaleString();
+    }
+
+    // 3. RENDER TABLE
+    function renderTable(data) {
+        const tbody = document.getElementById("productTableBody");
+        tbody.innerHTML = "";
+        document.getElementById("displayCount").innerText = data.length;
+
+        data.forEach(p => {
+            let statusBadge = '<span class="badge bg-success">In Stock</span>';
+            if (p.stock === 0) {
+                statusBadge = '<span class="badge bg-danger">Out of Stock</span>';
+            } else if (p.stock < 10) {
+                statusBadge = '<span class="badge bg-warning text-dark">Low Stock</span>';
+            }
+
+            const row = `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="${p.img}" class="product-thumb">
+                            <div>
+                                <div class="fw-bold">${p.name}</div>
+                                <small class="text-muted">ID: #${p.id}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${p.category}</td>
+                    <td class="fw-bold">${p.price.toLocaleString()}</td>
+                    <td class="text-center">${p.stock}</td>
+                    <td>${statusBadge}</td>
+                    <td class="text-end no-print">
+                        <button class="btn btn-sm btn-outline-dark rounded-0 me-1"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-sm btn-dark rounded-0"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // 4. FILTER LOGIC
+    function filterProducts() {
+        const searchText = document.getElementById("searchInput").value.toLowerCase();
+        const catFilter = document.getElementById("catFilter").value;
+        const stockFilter = document.getElementById("stockFilter").value;
+
+        const filtered = productsData.filter(p => {
+            // Text Search
+            const matchesSearch = p.name.toLowerCase().includes(searchText);
+
+            // Category Filter
+            const matchesCat = catFilter === "all" || p.category === catFilter;
+
+            // Stock Filter
+            let matchesStock = true;
+            if (stockFilter === "in") matchesStock = p.stock >= 10;
+            if (stockFilter === "low") matchesStock = p.stock > 0 && p.stock < 10;
+            if (stockFilter === "out") matchesStock = p.stock === 0;
+
+            return matchesSearch && matchesCat && matchesStock;
+        });
+
+        renderTable(filtered);
+    }
+
+    // Initialize
+    updateStats();
+    renderTable(productsData);
+
+</script>
+
+</body>
+</html>

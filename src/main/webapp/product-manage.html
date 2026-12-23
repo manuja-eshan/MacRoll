@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacRoll</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #f8f9fa; }
+        h1, h2, h3, h4, h5, .nav-link, .btn, .badge, .modal-title { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- Sidebar --- */
+        .sidebar { min-height: 100vh; background-color: #000; color: #fff; padding-top: 20px; }
+        .sidebar .nav-link { color: #aaa; padding: 15px 25px; border-left: 4px solid transparent; transition: 0.3s; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #fff; background-color: #222; border-left-color: #fff; }
+        .brand-title { color: #fff; font-size: 1.5rem; font-weight: 700; text-align: center; margin-bottom: 30px; letter-spacing: 2px; }
+
+        /* --- Stats Tabs (Quick Filter) --- */
+        .stat-tab {
+            background: #fff; border: 1px solid #e0e0e0; padding: 15px; cursor: pointer; transition: 0.3s;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .stat-tab:hover, .stat-tab.active { border-color: #000; background: #000; color: #fff !important; }
+        .stat-tab.active .text-muted { color: #aaa !important; }
+        .stat-count { font-size: 1.5rem; font-weight: 700; font-family: 'Oswald'; }
+
+        /* --- Table Styling --- */
+        .custom-table thead th { background-color: #000; color: #fff; border: none; padding: 12px; font-weight: 500; white-space: nowrap; }
+        .custom-table tbody td { vertical-align: middle; border-bottom: 1px solid #eee; padding: 12px; }
+        .product-img-sm { width: 50px; height: 50px; object-fit: cover; border: 1px solid #ddd; }
+
+        /* Badges */
+        .badge { border-radius: 0; font-weight: 500; padding: 6px 10px; }
+        .badge-pending { background-color: #ffc107; color: #000; } /* Yellow for Pending */
+        .badge-active { background-color: #198754; color: #fff; }
+        .badge-rejected { background-color: #dc3545; color: #fff; }
+
+        /* Buttons & Controls */
+        .form-control, .form-select, .btn { border-radius: 0; }
+        .form-control:focus, .form-select:focus { box-shadow: none; border-color: #000; }
+
+        .btn-approve { background: #198754; color: white; border: none; }
+        .btn-approve:hover { background: #157347; }
+
+        .btn-reject { background: #dc3545; color: white; border: none; }
+        .btn-reject:hover { background: #bb2d3b; }
+
+        .btn-view { background: #000; color: white; border: none; }
+        .btn-view:hover { background: #333; }
+
+        /* Modal */
+        .modal-content { border-radius: 0; border: 2px solid #000; }
+        .modal-header { background: #000; color: #fff; }
+
+        /* Mobile Fixes */
+        @media (max-width: 991px) { .sidebar { display: none; } }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <div class="col-lg-2 sidebar d-none d-lg-block">
+            <div class="brand-title">MacRoll</div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="admin-dashboard.html"><i class="fas fa-tachometer-alt me-2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-box-open me-2"></i> Manage Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="order-manage.html"><i class="fas fa-shopping-bag me-2"></i> Orders</a> </li>
+                <li class="nav-item"><a class="nav-link" href="user-manage.html"><i class="fas fa-users me-2"></i> Users</a></li>
+                <li class="nav-item"><a onclick="signOut();" class="nav-link text-danger mt-5"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="col-lg-10 col-12 p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-dark d-lg-none me-3 rounded-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="fw-bold m-0">Product Approvals</h2>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-tab active" onclick="filterByStatus('PENDING', this)">
+                        <div>
+                            <h6 class="mb-1 text-uppercase">Pending</h6>
+                            <small class="text-muted">Needs Review</small>
+                        </div>
+                        <span class="stat-count text-warning" id="pending-count">0</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-tab" onclick="filterByStatus('APPROVED', this)">
+                        <div>
+                            <h6 class="mb-1 text-uppercase">APPROVED</h6>
+                            <small class="text-muted">Live on Site</small>
+                        </div>
+                        <span class="stat-count" id="approved-count">0</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-tab" onclick="filterByStatus('REJECTED', this)">
+                        <div>
+                            <h6 class="mb-1 text-uppercase">Rejected</h6>
+                            <small class="text-muted">Issues Found</small>
+                        </div>
+                        <span class="stat-count text-danger" id="rejected-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border p-3 mb-3 d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                <div class="d-flex gap-2 w-100 w-md-75">
+                    <input type="text" class="form-control" placeholder="Search product name or SKU..." id="searchInput" onkeyup="renderingAllProducts()">
+                    <select class="form-select w-auto" id="sellerFilter" onchange="renderingAllProducts()">
+                        <option value="all">All Sellers</option>
+                        <option value="Tech World">Tech World</option>
+                        <option value="Fashion Hub">Fashion Hub</option>
+                    </select>
+                </div>
+                <span class="text-muted small fw-bold">Showing <span id="count">0</span> items</span>
+            </div>
+
+            <div class="bg-white border p-0">
+                <div class="table-responsive">
+                    <table class="table custom-table mb-0 table-hover">
+                        <thead>
+                        <tr>
+                            <th>Product Info</th>
+                            <th>Seller</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-start bg-black text-white" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title font-monospace fw-bold fs-3">SMART TRADE</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link text-white p-3 border-bottom border-secondary" href="#">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link text-white p-3 border-bottom border-secondary" href="#">Manage Products</a></li>
+            <li class="nav-item"><a class="nav-link text-white p-3 border-bottom border-secondary" href="#">Sellers</a></li>
+            <li class="nav-item"><a class="nav-link text-danger p-3" href="#">Logout</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="modal fade" id="inspectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">REVIEW PRODUCT</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="" id="modalImg" class="img-fluid border mb-2">
+                    </div>
+                    <div class="col-md-8">
+                        <span class="badge bg-dark mb-2" id="modalCategory">Category</span>
+                        <h3 class="fw-bold mb-1" id="modalTitle">Product Title</h3>
+                        <p class="text-muted mb-2">Seller: <strong id="modalSeller" class="text-dark">Seller Name</strong></p>
+                        <h4 class="fw-bold mb-3" id="modalPrice">Rs. 0.00</h4>
+
+                        <p class="small text-muted border p-2 bg-light">
+                            <strong>Description:</strong><br>
+                            <span id="modelDescription">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</span>
+                        </p>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn btn-approve w-50" onclick="approveProductFromModal()">
+                                <i class="fas fa-check me-2"></i> APPROVE
+                            </button>
+                            <button class="btn btn-reject w-50" onclick="rejectProductFromModal()">
+                                <i class="fas fa-times me-2"></i> REJECT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger">
+                <h5 class="modal-title text-white">REJECT PRODUCT</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Please provide a reason for rejection. This will be sent to the seller.</p>
+                <textarea class="form-control" rows="3" placeholder="e.g. Inappropriate images, Wrong pricing..."></textarea>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">CANCEL</button>
+                <button type="button" class="btn btn-danger fw-bold" onclick="confirmReject()">CONFIRM REJECT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+<script src="assets/js/product-manage.js"></script>
+<script src="assets/js/admin-signout.js"></script>
+
+
+</body>
+</html>

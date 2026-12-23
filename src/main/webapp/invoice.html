@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacRoll</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/footer.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f2f2f2; /* Light gray background to make invoice pop */
+            color: #000;
+            padding-bottom: 50px;
+        }
+
+        h1, h2, h3, h4, h5, .table thead, .btn {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- INVOICE PAPER STYLE --- */
+        .invoice-box {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 50px;
+            border: 1px solid #eee;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        /* Top Border Branding */
+        .invoice-box::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: #000;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .company-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .invoice-title {
+            font-size: 3rem;
+            color: #eee;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .invoice-meta {
+            text-align: right;
+        }
+
+        /* Address Sections */
+        .address-box h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .address-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Table Styling */
+        .table-custom {
+            margin-top: 40px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-custom thead th {
+            background-color: #000;
+            color: #fff;
+            padding: 12px;
+            font-size: 0.9rem;
+            border: none;
+        }
+
+        .table-custom tbody td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .table-custom tbody tr:last-child td {
+            border-bottom: 2px solid #000;
+        }
+
+        /* Totals Section */
+        .totals-box {
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-top: 20px;
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        .grand-total {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+
+        /* Buttons */
+        .btn-black {
+            background: #000; color: #fff;
+            border: 1px solid #000;
+            border-radius: 0; /* Sharp edges */
+            padding: 10px 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-black:hover { background: #fff; color: #000; }
+
+        .btn-outline-black {
+            background: transparent; color: #000;
+            border: 1px solid #000;
+            border-radius: 0;
+            padding: 10px 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-outline-black:hover { background: #000; color: #fff; }
+
+        /* Footer */
+        .invoice-footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background-color: #fff; }
+            .invoice-box { box-shadow: none; border: none; margin: 0; padding: 0; max-width: 100%; }
+            .no-print { display: none !important; }
+            .btn { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header axil-header header-style-1" id="page-header">
+    <header-content></header-content>
+</header>
+
+<div class="container mt-5 mb-3 text-center no-print">
+    <button onclick="printInvoice()" class="btn btn-black me-2"><i class="fas fa-print me-2"></i> PRINT INVOICE</button>
+<!--    <button onclick="window.location='index.html'" class="btn btn-outline-black"><i class="fas fa-arrow-left me-2"></i> BACK TO SHOPPING</button>-->
+</div>
+
+<div class="invoice-box" id="invoiceArea">
+
+    <div class="invoice-header">
+        <div>
+            <div class="company-logo">Macroll</div>
+            <div class="small text-muted mt-1">Premium Cloths & Fashion</div>
+        </div>
+        <div class="text-end">
+            <div class="invoice-title text-muted opacity-25">INVOICE</div>
+            <h4 class="mb-0 fw-bold">INV NO - <label id="invoice-no"></label></h4>
+            <div class="small text-muted">Date: <label id="invoice-date"></label></div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-6">
+            <div class="address-box">
+                <h5>BILLED TO:</h5>
+                <p><strong id="buyer-name">John Doe</strong></p>
+                <p id="buyer-address"></p>
+                <p><span id="city-name"></span>, <span id="country-name"></span></p>
+                <p id="buyer-mobile">+94 77 123 4567</p>
+                <p id="buyer-email">john.doe@example.com</p>
+            </div>
+        </div>
+        <div class="col-6 text-end">
+            <div class="address-box text-end">
+                <h5>FROM:</h5>
+                <p><strong>Macroll Pvt Ltd.</strong></p>
+                <p>45/B, Lotus Tower Road,</p>
+                <p>Colombo 10, Sri Lanka.</p>
+                <p>info@macroll.lk</p>
+            </div>
+        </div>
+    </div>
+
+    <table class="table-custom">
+        <thead>
+        <tr>
+            <th class="text-start">#</th>
+            <th class="text-start">ITEM DESCRIPTION</th>
+            <th class="text-center">QUANTITY</th>
+            <th class="text-end">UNIT PRICE</th>
+            <th class="text-end">TOTAL</th>
+        </tr>
+        </thead>
+        <tbody id="item-tbody">
+        </tbody>
+    </table>
+
+    <div class="totals-box">
+        <div class="totals-row">
+            <span class="text-muted">Subtotal</span>
+            <span class="fw-bold">Rs. <label id="subtotal"></label></span>
+        </div>
+        <div class="totals-row">
+            <span class="text-muted">Shipping</span>
+            <span class="fw-bold">Rs. <label id="shipping-charges"></label></span>
+        </div>
+        <div class="totals-row">
+            <span class="text-muted">Discount</span>
+            <span class="fw-bold text-danger" id="discountVal">- Rs. 0.00</span>
+        </div>
+        <div class="totals-row grand-total">
+            <span>TOTAL</span>
+            <span>Rs. <label id="total"></label></span>
+        </div>
+    </div>
+
+    <div class="invoice-footer">
+        <p class="fw-bold text-uppercase mb-1">Thank you for your business!</p>
+        <p>If you have any questions about this invoice, please contact info@macroll.lk</p>
+    </div>
+
+</div>
+
+<footer class="axil-footer-area footer-style-2" id="page-footer">
+    <footer-content></footer-content>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+<script src="assets/js/invoice.js"></script>
+
+</body>
+</html>

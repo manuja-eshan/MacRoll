@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacRoll</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+
+    <script src="assets/js/header.js"></script>
+    <script src="assets/js/footer.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #fff;
+        }
+
+        /* --- NAVBAR STYLES --- */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            color: #000 !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin: 0 15px;
+        }
+
+        .dropdown-menu {
+            border-radius: 0;
+            border: 1px solid #e0e0e0;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .text-danger-hover:hover {
+            background-color: #ffe6e6 !important;
+            color: #dc3545 !important;
+        }
+
+        .dropdown-header {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Oswald', sans-serif;
+            padding: 10px 20px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* --- CART STYLES --- */
+        .page-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* Checkbox Styling */
+        .form-check-input {
+            width: 1.3em;
+            height: 1.3em;
+            cursor: pointer;
+            border: 1px solid #555;
+            border-radius: 0; /* Boxy look */
+        }
+
+        .form-check-input:checked {
+            background-color: #000;
+            border-color: #000;
+        }
+
+        .form-check-input:focus {
+            box-shadow: none;
+            border-color: #000;
+        }
+
+        .select-all-bar {
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-count {
+            font-size: 1.5rem;
+            color: #777;
+            font-weight: normal;
+        }
+
+        /* Cart Item Card */
+        .cart-item {
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start; /* Align top */
+            position: relative;
+            transition: 0.3s;
+        }
+
+        /* Dim opacity if not selected */
+        .cart-item.dimmed {
+            opacity: 0.5;
+            background-color: #f9f9f9;
+        }
+
+        .item-checkbox-wrapper {
+            margin-right: 15px;
+            padding-top: 45px; /* Center checkbox vertically relative to image */
+        }
+
+        .cart-img-wrapper {
+            width: 120px;
+            height: 120px;
+            background-color: #ebeff1;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .cart-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: multiply;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #000;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 2px;
+        }
+
+        .item-price {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .sale-price {
+            color: #e61e1e;
+            margin-right: 5px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #777;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            color: #000;
+        }
+
+        /* Quantity Select */
+        .qty-select {
+            width: 70px;
+            border: 1px solid #ccc;
+            padding: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* Order Summary */
+        .summary-card {
+            border: 1px solid #e0e0e0;
+            padding: 30px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #000;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-checkout {
+            background-color: #000;
+            color: #fff;
+            width: 100%;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .promo-code-box {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .promo-input {
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 100%;
+            border-radius: 0;
+        }
+
+        .btn-apply {
+            background: #fff;
+            border: 1px solid #000;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 0 20px;
+            transition: 0.2s;
+        }
+
+        .btn-apply:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+            }
+
+            .cart-img-wrapper {
+                width: 100%;
+                height: 200px;
+                margin-bottom: 15px;
+            }
+
+            .remove-btn {
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        /* --- EMPTY CART SECTION --- */
+        .empty-cart-wrapper {
+            min-height: 60vh; /* Keeps footer at bottom */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-icon-box {
+            margin-bottom: 30px;
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            color: #f0f0f0; /* Very light gray for subtle look */
+        }
+
+        .empty-title {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .empty-text {
+            color: #555;
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        /* Buttons */
+        .btn-black {
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #000;
+            border-radius: 0; /* Sharp Edges */
+            padding: 15px 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-black:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .login-link {
+            text-decoration: underline;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header axil-header header-style-1" id="page-header">
+    <header-content></header-content>
+</header>
+
+<div class="container my-5">
+    <h1 class="page-title">YOUR BAG <span class="cart-count">(<span id="order-total-quantity"></span> ITEMS)</span></h1>
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <div class="alert alert-light border border-dark mb-4 d-flex align-items-center" role="alert">
+                <i class="bi bi-truck fs-4 me-3"></i>
+                <div>
+                    <strong>You are Rs.2000.00 away from free shipping!</strong><br>
+                    <span class="small text-muted">Join AdiClub for free shipping on all orders.</span>
+                </div>
+            </div>
+
+            <div class="select-all-bar">
+                <input class="form-check-input me-3" type="checkbox" id="selectAll" checked>
+                <label class="fw-bold cursor-pointer" for="selectAll">Select All Items</label>
+            </div>
+
+            <div id="cart-item-container">
+
+                <div class="empty-cart-wrapper">
+                    <div class="container">
+
+                        <div class="empty-icon-box">
+                            <i class="fas fa-shopping-bag empty-icon"></i>
+                        </div>
+
+                        <h1 class="empty-title">YOUR BAG IS EMPTY</h1>
+
+                        <p class="empty-text">
+                            Once you add something to your bag, it will appear here. Ready to get started?
+                        </p>
+
+                        <div class="mb-4">
+                            <a href="search.html" class="btn-black">
+                                GET STARTED <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+
+                        <p class="small text-muted">
+                            Have an account?
+                            <a href="sign-in.html" class="login-link">Log in</a>
+                            to check if you have any saved items.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+            <div class="summary-card">
+                <h3 class="summary-title">Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Original Price</span>
+                    <span>Rs. <label id="original-price">0.00</label></span>
+                </div>
+                <div class="summary-row text-danger">
+                    <span>Discounts</span>
+                    <span>-Rs. 0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Rs. <label id="sub-total">0.00</label></span>
+                </div>
+
+                <div class="summary-total">
+                    <span>TOTAL</span>
+                    <span >Rs. <span id="order-total-amount">0.00</span></span>
+                </div>
+
+                <a class="btn-checkout" href="checkout.html">
+                    Checkout <i class="bi bi-arrow-right"></i>
+                </a>
+
+                <div class="promo-code-box">
+                    <input type="text" class="promo-input" placeholder="Promo Code">
+                    <button class="btn-apply">Apply</button>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p class="small fw-bold mb-2">ACCEPTED PAYMENT METHODS</p>
+                    <div class="d-flex justify-content-center gap-2 fs-4 text-muted">
+                        <i class="bi bi-credit-card-2-front"></i>
+                        <i class="bi bi-paypal"></i>
+                        <i class="bi bi-apple"></i>
+                        <i class="bi bi-google"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<footer class="axil-footer-area footer-style-2" id="page-footer">
+    <footer-content></footer-content>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/script.js"></script>
+
+<script>
+    window.addEventListener("load", async () => {
+        await loadCartItems();
+    })
+</script>
+
+<script>
+    // Get Elements
+    const selectAllCheckbox = document.getElementById('selectAll');
+    const itemCheckboxes = document.querySelectorAll('.item-checkbox');
+
+    // Function to Update Totals
+    function updateTotals() {
+        let count = 0;
+
+        itemCheckboxes.forEach(checkbox => {
+            const cartItem = checkbox.closest('.cart-item');
+
+            if (checkbox.checked) {
+
+                count++;
+                cartItem.classList.remove('dimmed'); // Full opacity
+            } else {
+                cartItem.classList.add('dimmed'); // Dimmed opacity
+            }
+        });
+
+
+        // Disable checkout if 0 items
+        if (count === 0) {
+            checkoutBtn.disabled = true;
+            checkoutBtn.style.backgroundColor = '#ccc';
+        } else {
+            checkoutBtn.disabled = false;
+            checkoutBtn.style.backgroundColor = '#000';
+        }
+
+        // Update Select All checkbox state
+        if (count === itemCheckboxes.length) {
+            selectAllCheckbox.checked = true;
+            selectAllCheckbox.indeterminate = false;
+        } else if (count === 0) {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = false;
+        } else {
+            selectAllCheckbox.indeterminate = true;
+        }
+    }
+
+    // Event Listener: Individual Checkboxes
+    itemCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateTotals);
+    });
+
+    // Event Listener: Select All
+    selectAllCheckbox.addEventListener('change', function () {
+        itemCheckboxes.forEach(checkbox => {
+            checkbox.checked = selectAllCheckbox.checked;
+        });
+        updateTotals();
+    });
+
+    // Initialize
+    updateTotals();
+</script>
+</body>
+</html>
