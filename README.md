@@ -1,4 +1,4 @@
 ## 👨‍💻 Developers
 
 - [Manuja Eshan](https://github.com/manuja-eshan)
-- [Friend's Name](https://github.com/shanukavishwajith)
+- [Shanuka Vishwajith](https://github.com/shanukavishwajith)
